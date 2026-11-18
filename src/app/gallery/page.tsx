@@ -9,10 +9,20 @@ import GalleryImages from "@/components/gallery-images"
 
 const urlEndpoint = process.env.IMAGE_KIT_URL_ENDPOINT!
 
+const description =
+  "Photos of mowing, weed abatement, grading, and other tractor work by Doug's Tractor Works in Lancaster, Palmdale, and the Antelope Valley."
+
 export const metadata: Metadata = {
-  title: "Gallery | Doug's Tractor Works",
-  description:
-    "We specialize in providing comprehensive tractor services to meet all your agricultural and land management needs.",
+  title: "Gallery",
+  description,
+  alternates: {
+    canonical: "/gallery",
+  },
+  openGraph: {
+    title: "Gallery | Doug's Tractor Works",
+    description,
+    url: "/gallery",
+  },
 }
 
 const GalleryPage = async () => {

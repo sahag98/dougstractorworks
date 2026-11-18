@@ -4,10 +4,20 @@ import { Metadata } from "next"
 import { siteConfig } from "@/config/site"
 import BookForm from "@/components/book-form"
 
+const description =
+  "Schedule a property visit with Doug's Tractor Works in Lancaster and Palmdale. Quotes are given after the work is inspected on site."
+
 export const metadata: Metadata = {
-  title: "Book with Us | Doug's Tractor Works",
-  description:
-    "We specialize in providing comprehensive tractor services to meet all your agricultural and land management needs.",
+  title: "Book with Us",
+  description,
+  alternates: {
+    canonical: "/book",
+  },
+  openGraph: {
+    title: "Book with Us | Doug's Tractor Works",
+    description,
+    url: "/book",
+  },
 }
 
 const BookingPage = () => {

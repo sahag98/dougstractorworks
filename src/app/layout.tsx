@@ -32,17 +32,22 @@ export const metadata: Metadata = {
     },
   ],
   creator: siteConfig.author,
+  alternates: {
+    canonical: "/",
+  },
   robots: {
     index: true,
     follow: true,
-    noarchive: true,
-    nosnippet: true,
-    noimageindex: true,
-    nocache: true,
     "max-image-preview": "large",
     "max-snippet": -1,
     "max-video-preview": -1,
-    googleBot: "index, follow",
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   openGraph: {
     type: "website",
@@ -53,9 +58,9 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: "/opengraph.png",
-        width: 1200,
-        height: 630,
+        url: siteConfig.ogImage,
+        width: 3410,
+        height: 1958,
         alt: siteConfig.name,
       },
     ],
@@ -65,37 +70,21 @@ export const metadata: Metadata = {
   },
 }
 
-// const jsonLd = {
-//   "@context": "https://schema.org",
-//   "@type": "LocalBusiness",
-//   name: "Doug's Tractor Works",
-//   image: "",
-//   "@id": "",
-//   url: "https://dougstractorworks.com/",
-//   telephone: "+1 310-850-9926",
-//   address: {
-//     "@type": "PostalAddress",
-//     streetAddress: "",
-//     addressLocality: "Palmdale",
-//     addressRegion: "CA",
-//     postalCode: "93551",
-//     addressCountry: "US",
-//   },
-//   openingHoursSpecification: [
-//     {
-//       "@type": "OpeningHoursSpecification",
-//       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Friday", "Thursday"],
-//       opens: "08:00",
-//       closes: "18:00",
-//     },
-//     {
-//       "@type": "OpeningHoursSpecification",
-//       dayOfWeek: "Saturday",
-//       opens: "14:00",
-//       closes: "18:00",
-//     },
-//   ],
-// }
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: siteConfig.name,
+  description: siteConfig.description,
+  url: siteConfig.url.base,
+  telephone: "+1-310-850-9926",
+  image: `${siteConfig.url.base}/opengraph.png`,
+  logo: `${siteConfig.url.base}/website-logo.png`,
+  areaServed: ["Lancaster, CA", "Palmdale, CA", "Antelope Valley, CA"],
+  sameAs: [
+    "https://www.instagram.com/dougstractorworks/",
+    "https://www.facebook.com/profile.php?id=61563286797653",
+  ],
+}
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
@@ -108,11 +97,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
             inter.className
           )}
         >
-          {/* <Script
-            id="schema"
-            strategy="lazyOnload"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-          /> */}
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+            }}
+          />
           <Navbar />
           {children}
           <Footer />

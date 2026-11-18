@@ -10,10 +10,20 @@ import AboutCta from "@/components/about-cta"
 import Process from "@/components/process"
 import Values from "@/components/values"
 
+const description =
+  "Doug's Tractor Works provides weed abatement, mowing, grading, and other tractor work for properties in Lancaster, Palmdale, and the Antelope Valley."
+
 export const metadata: Metadata = {
-  title: "About | Doug's Tractor Works",
-  description:
-    "We specialize in providing comprehensive tractor services to meet all your agricultural and land management needs.",
+  title: "About",
+  description,
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About | Doug's Tractor Works",
+    description,
+    url: "/about",
+  },
 }
 
 const AboutPage = () => {

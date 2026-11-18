@@ -18,8 +18,7 @@ export default function Home() {
             {siteConfig.name}
           </h1>
           <p className="max-w-[42rem] text-start leading-normal text-muted-foreground sm:text-xl sm:leading-8">
-            {siteConfig.description} in
-            <span className="font-semibold"> Lancaster and Palmdale, CA.</span>
+            {siteConfig.description}.
           </p>
           <div className="flex w-full flex-col items-center gap-4 lg:flex-row">
             {/* <Link
