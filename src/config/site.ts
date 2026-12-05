@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
   author: "Doug's Tractor Works",
   logo: "/website-logo.png",
   description:
-    "Tractor services in Lancaster and Palmdale, CA, including weed abatement, field mowing, grading, and hauling",
+    "Tractor services in Lancaster and Palmdale, CA, including weed abatement, field mowing, grading, hauling, and more",
   keywords: [
     "tractor services",
     "weed abatement",

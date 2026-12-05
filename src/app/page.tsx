@@ -6,14 +6,15 @@ import { buttonVariants } from "@/components/ui/button"
 import AboutImages from "@/components/about-images"
 import FAQ from "@/components/faq"
 import QuoteForm from "@/components/quote-form"
+import ReelVideo from "@/components/reel-video"
 import Services from "@/components/services"
 import Testimonials from "@/components/testimonials"
 
 export default function Home() {
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center">
-      <div className="relative flex min-h-screen w-full flex-col items-center justify-center gap-4 px-4 py-40 text-center md:flex-row md:px-40 md:py-0 lg:h-screen">
-        <section className="flex flex-1 flex-col items-start justify-start gap-4">
+      <div className="relative flex min-h-screen w-full flex-col items-center justify-center gap-8 px-4 py-40 text-center md:px-16 md:py-24 lg:flex-row lg:gap-10 lg:px-24 xl:px-40">
+        <section className="flex w-full flex-1 flex-col items-start justify-start gap-4">
           <h1 className="text-start text-5xl font-bold sm:text-5xl md:text-5xl">
             {siteConfig.name}
           </h1>
@@ -41,7 +42,12 @@ export default function Home() {
             </Link>
           </div>
         </section>
-        <section className="flex-1" id="quote">
+        <ReelVideo
+          src="/reels/general.mp4"
+          label="Doug's Tractor Works on the job"
+          className="aspect-[9/16] h-auto w-full shrink-0 rounded-lg shadow-lg lg:h-[min(70vh,520px)] lg:w-auto"
+        />
+        <section className="w-full flex-1" id="quote">
           <QuoteForm />
         </section>
       </div>

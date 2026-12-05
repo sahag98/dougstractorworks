@@ -5,6 +5,7 @@ import Image from "next/image"
 import { servicesData } from "@/data/data-services"
 
 import AnimatedBackground from "./animated-services"
+import ReelVideo from "./reel-video"
 import SectionHeader from "./section-header"
 
 const Services = () => {
@@ -34,6 +35,18 @@ const Services = () => {
         Have a look at this list of services we offer and call us for more
         information.
       </p>
+      <div className="my-8 flex w-full flex-col items-center gap-4 lg:flex-row lg:justify-center lg:gap-6">
+        <ReelVideo
+          src="/reels/mowing.mp4"
+          label="Field mowing"
+          className="aspect-[9/16] h-auto w-full rounded-lg shadow-lg lg:h-[min(60vh,460px)] lg:w-auto"
+        />
+        <ReelVideo
+          src="/reels/sprayer.mp4"
+          label="Spraying"
+          className="aspect-[9/16] h-auto w-full rounded-lg shadow-lg lg:h-[min(60vh,460px)] lg:w-auto"
+        />
+      </div>
       <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <AnimatedBackground
           className="rounded-lg bg-zinc-100 dark:bg-zinc-800"
