@@ -13,9 +13,9 @@ import { Button } from "./ui/button"
 
 export default function Footer() {
   return (
-    <footer className="z-20 w-full border-t  px-4 pb-5 pt-10  md:px-16 lg:px-40">
+    <footer className="z-20 w-full border-t px-4 pb-5 pt-10 sm:px-8 md:px-12 lg:px-40">
       <div className="space-y-3">
-        <div className="grid gap-12  md:grid-cols-[1.5fr_0.5fr_0.5fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="not-prose flex flex-col gap-3">
             <Link href="/">
               <h3 className="sr-only text-foreground">
