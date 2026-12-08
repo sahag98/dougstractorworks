@@ -51,7 +51,7 @@ export const servicesData = [
     title: "Landscape Designs",
     image: "/service-images/landscape.png",
     description:
-      "reative and functional landscape designs to transform your outdoor spaces.",
+      "Creative and functional landscape designs to transform your outdoor spaces.",
   },
   {
     title: "Sod Installation",
