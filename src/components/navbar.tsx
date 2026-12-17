@@ -99,7 +99,7 @@ const Navbar = () => {
               className={cn(
                 pathname === "/#faq" && " font-semibold text-primary"
               )}
-              href={"#faq"}
+              href={"/#faq"}
               onClick={() => setNavOpen(false)}
             >
               FAQ
